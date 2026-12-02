@@ -6,6 +6,8 @@ use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MatakuliahController;
+//UTS
+use App\Http\Controllers\BeritaController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -99,6 +101,10 @@ Route::post('/jurusan', [JurusanController::class, 'store'])
     ->name('jurusan.store');
 Route::get('/jurusan/{id}', [JurusanController::class, 'show'])
     ->name('jurusan.show');
+Route::get('/jurusan/{jurusan}/edit', [JurusanController::class, 'edit'])
+    ->name('jurusan.edit');
+Route::put('/jurusan/{jurusan}', [JurusanController::class, 'update'])
+    ->name('jurusan.update');
 
 //Tugas
 Route::get('/matakuliah', [MatakuliahController::class, 'index'])
@@ -109,3 +115,11 @@ Route::post('/matakuliah', [MatakuliahController::class, 'store'])
     ->name('matakuliah.store');
 Route::get('/matakuliah/{id}', [MatakuliahController::class, 'show'])
     ->name('matakuliah.show');
+
+//UTS
+Route::get('/berita', [BeritaController::class, 'index'])
+    ->name('berita.index');
+Route::get('/berita/create', [BeritaController::class, 'create'])
+    ->name('berita.create');
+Route::post('/berita', [BeritaController::class, 'store'])
+    ->name('berita.store');

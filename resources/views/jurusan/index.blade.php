@@ -15,8 +15,12 @@
             <tr>
                 <th>No</th>
                 <th>kode</th>
-                <th>Nama Jurusan</th>
+                <th>Nama</th>
+                <th>Jenjang</th>
+                <th>Akreditasi</th>
+                <th>Keterangan</th>
                 <th>Dibuat</th>
+                <th>Detail</th>
                 <th>Aksi</th>
             </tr>
         </thead>
@@ -24,14 +28,18 @@
           @forelse ($jurusans as $jurusan)
             <tr>
                 <td>{{ $loop->iteration }}</td>
-                <td>{{ $jurusan->kode }}</td>
+                <td>{{ $jurusan->code }}</td>
                 <td>{{ $jurusan->nama }}</td>
+                <td>{{ $jurusan->jenjang }}</td>
+                <td>{{ $jurusan->akreditasi }}</td>
+                <td>{{ $jurusan->keterangan }}</td>
                 <td>{{ $jurusan->created_at ? $jurusan->created_at->format('d-m-Y H:i') : '-' }}</td>
                 <td><a href="{{ route('jurusan.show', $jurusan->id) }}">Detail</a></td>
+                <td><a href="{{ route('jurusan.edit', $jurusan->id) }}">Ubah</a></td>
             </tr>
           @empty
             <tr>
-                <td colspan="5">Belum ada data jurusan.</td>
+                <td colspan="7">Belum ada data jurusan.</td>
             </tr>
             @endforelse
         </tbody>

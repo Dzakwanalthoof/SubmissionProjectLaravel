@@ -13,8 +13,11 @@ return new class extends Migration
 {
     Schema::create('jurusans', function (Blueprint $table) {
         $table->id();
-        $table->string('kode', 5)->unique();
+        $table->string('code', 5)->unique();
         $table->string('nama', 100);
+        $table->string('jenjang', 20);
+        $table->string('akreditasi', 10);
+        $table->text('keterangan')->nullable();
         $table->timestamps();
     });
 }
