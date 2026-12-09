@@ -6,9 +6,10 @@ use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MatakuliahController;
+use App\Http\Controllers\PeminjamanController;
 //UTS
 use App\Http\Controllers\BeritaController;
-
+/*
 Route::get('/', function () {
     return view('welcome');
 });
@@ -87,11 +88,11 @@ Route::get('/products/{id}',function($id){
     return 'produk #' . $id;
 });
 */
-Route::get('/products/{id}',[ProductController::class,'show']);
+//Route::get('/products/{id}',[ProductController::class,'show']);
 
 // materi 5
 //Route::get('/jurusan', [JurusanController::class, 'index']);
-
+/*
 //materi 6
 Route::get('/jurusan', [JurusanController::class, 'index'])
     ->name('jurusan.index');
@@ -122,4 +123,14 @@ Route::get('/berita', [BeritaController::class, 'index'])
 Route::get('/berita/create', [BeritaController::class, 'create'])
     ->name('berita.create');
 Route::post('/berita', [BeritaController::class, 'store'])
-    ->name('berita.store');
+    ->name('berita.store');*/
+
+Route::get('/', fn () => redirect('/inner'));
+
+Route::controller(PeminjamanController::class)->group(function () {
+    Route::get('/inner', 'inner');
+    Route::get('/left', 'left');
+    Route::get('/relasi', 'relasi');
+    Route::get('/aktif', 'aktif');
+    Route::get('/jumlah', 'jumlah');
+});
